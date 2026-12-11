@@ -1,0 +1,90 @@
+# Heroes — Commerce Intelligence & Sales Dashboard
+
+A responsive, dependency-light **SaaS analytics dashboard template** for commerce teams — orders, revenue insights, customers, products, marketplace integrations and AI tools in one clean interface. Built with vanilla JavaScript + Tailwind CSS (CDN), Chart.js and Lucide icons. No build step: clone, open, done.
+
+![Heroes dashboard preview](assets/img/preview.png)
+
+## Live demo
+
+> https://laluarifta.github.io/commerce-intelligence/
+
+## Features
+
+- **Dashboard** — KPI cards, cross-filterable revenue chart, sales-overview gauge and recent sales table
+- **Orders** — full CRUD (add / edit / delete), inline status cycling, bulk select & status update, search, filters, sorting, pagination
+- **Messages** — threaded inbox with unread state, AI smart-reply and compose
+- **Products** — product catalog with add / edit / delete
+- **Marketplace** — channel integrations with live status toggling
+- **Analytics** — campaign performance and exportable reports
+- **Tools** — pluggable tool connectors (Google Analytics, Pipedrive, Salesforce…) persisted locally
+- **Responsive** — mobile drawer sidebar, adaptive grids and tables
+- **Persistent** — all state saved to `localStorage`, reset to defaults anytime
+
+## Tech stack
+
+| Layer     | Choice |
+|-----------|--------|
+| Markup    | Semantic HTML5, single-page app shell |
+| Styling   | Tailwind CSS (CDN) + layered custom CSS |
+| Charts    | Chart.js 4 |
+| Icons     | Lucide |
+| Logic     | Vanilla ES2020+, `localStorage` persistence |
+| Fonts     | Inter & Plus Jakarta Sans (Google Fonts) |
+
+## Project structure
+
+```
+commerce-intelligence/
+├── index.html                 # App shell (sidebar, topbar, workspace)
+├── assets/
+│   ├── css/
+│   │   ├── theme.css          # Design tokens, base reset, animations
+│   │   ├── layout.css         # Sidebar nav, KPI cards
+│   │   └── components.css     # Tooltips, checkboxes
+│   ├── js/
+│   │   ├── config.js          # Tailwind theme tokens
+│   │   ├── utils.js           # Formatting & DOM helpers
+│   │   ├── data.js            # Seed data, state, persistence, metrics
+│   │   ├── ui.js              # Toasts, modals, drawer, sidebar, notifications
+│   │   ├── router.js          # View routing, search, navigation
+│   │   ├── views/
+│   │   │   ├── dashboard.js
+│   │   │   ├── orders.js
+│   │   │   ├── messages.js
+│   │   │   ├── products.js
+│   │   │   ├── marketplace.js
+│   │   │   ├── analytics.js
+│   │   │   └── tools.js
+│   │   └── main.js            # Global modals, shortcuts, bootstrap
+│   └── img/
+│       ├── favicon.svg
+│       └── preview.png
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## Quick start
+
+No build tools required.
+
+```bash
+git clone https://github.com/LALUARIFTA/commerce-intelligence.git
+cd commerce-intelligence
+# open index.html directly, or serve it:
+npx serve .
+```
+
+Then browse to the printed URL (default `http://localhost:3000`).
+
+## Customization
+
+- **Brand colors & fonts** — edit `assets/js/config.js` (Tailwind theme) and the `:root` tokens in `assets/css/theme.css`.
+- **Seed data** — `getDefaultState()` in `assets/js/data.js`; click **Reset Data Default** from the profile menu to reload it.
+- **Add a view** — drop a `renderXView()` into `assets/js/views/`, register it in the `switch` inside `renderCurrentView()` (`assets/js/router.js`), then add a nav item in `index.html`.
+
+> Data is stored client-side under the `localStorage` key `heroes_dashboard_state_v1`. Clear that key to force a factory reset.
+
+## License
+
+[MIT](LICENSE)

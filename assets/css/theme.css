@@ -1,0 +1,81 @@
+/* =============================================================
+   theme.css — design tokens, base reset, global animations
+   ============================================================= */
+
+:root {
+  --bg-canvas: #F5F6FA;
+  --surface: #FFFFFF;
+  --border-soft: #ECEEF3;
+  --brand-primary: #4F46E5;
+  --brand-secondary: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Custom slim scrollbars matching Royal Indigo / Slate theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5D9E4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #818CF8;
+}
+
+/* Crisp SaaS animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.animate-fade-up { animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.07s; }
+.stagger-3 { animation-delay: 0.11s; }
+.stagger-4 { animation-delay: 0.15s; }
+.stagger-5 { animation-delay: 0.19s; }
+.stagger-6 { animation-delay: 0.23s; }
+
+.animate-modal  { animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-drawer { animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-toast  { animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Tabular numbers for crisp metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

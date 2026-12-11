@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Heroes — a responsive commerce intelligence &amp; sales analytics dashboard template. Orders, revenue insights, products, marketplace and AI tools in one clean SaaS interface." />
+  <title>Heroes — Commerce Intelligence &amp; Sales Dashboard</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind theme config (see assets/js/config.js) -->
+  <script src="assets/js/config.js"></script>
+
+  <!-- Chart.js 4.4.1 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Stylesheets (layered) -->
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#F5F6FA] text-slate-900 select-none sm:select-auto">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileSidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 hidden lg:hidden transition-opacity"></div>
+
+  <!-- Main Application Shell (Independent Scroll Desktop Architecture) -->
+  <div class="flex h-screen w-full overflow-hidden p-0 lg:p-3 gap-0 lg:gap-3">
+
+    <!-- ==================== LEFT SIDEBAR (1:1 CLONE) ==================== -->
+    <aside id="appSidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[248px] shrink-0 bg-white lg:rounded-2xl border-r lg:border border-[#ECEEF3] shadow-card flex flex-col h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+
+      <!-- Brand Logo Area -->
+      <div class="px-5 pt-5 pb-4 flex items-center justify-between shrink-0">
+        <button onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Custom Crisp SVG Brand Icon (Heroes) -->
+          <div class="w-8 h-8 rounded-[9px] bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center shadow-sm shadow-brand-600/30 group-hover:scale-105 transition-transform">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 4.5C5 3.67157 5.67157 3 6.5 3H9.5C10.3284 3 11 3.67157 11 4.5V9.5H13V4.5C13 3.67157 13.6716 3 14.5 3H17.5C18.3284 3 19 3.67157 19 4.5V19.5C19 20.3284 18.3284 21 17.5 21H14.5C13.6716 21 13 20.3284 13 19.5V14.5H11V19.5C11 20.3284 10.3284 21 9.5 21H6.5C5.67157 21 5 20.3284 5 19.5V4.5Z" fill="white"/>
+              <circle cx="17.5" cy="6.5" r="2.2" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <span class="font-display font-bold text-[19px] tracking-tight text-slate-900">Heroes</span>
+        </button>
+
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="Close sidebar">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Navigation Area -->
+      <div class="flex-1 overflow-y-auto px-4 pb-4 space-y-5">
+
+        <!-- Main Menu Accordion Group -->
+        <div>
+          <button onclick="toggleSidebarGroup('mainMenu')" class="w-full flex items-center justify-between px-1.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-600 transition-colors">
+            <span>Main Menu</span>
+            <i id="chevron-mainMenu" data-lucide="chevron-up" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+          </button>
+
+          <nav id="group-mainMenu" class="mt-1 space-y-0.5">
+            <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] text-slate-600">
+              <i data-lucide="layout-grid" class="w-[17px] h-[17px] shrink-0"></i>
+              <span>Dashboard</span>
+            </button>
+
+            <button onclick="navigateTo('orders')" data-nav="orders" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] text-slate-600">
+              <i data-lucide="receipt-text" class="w-[17px] h-[17px] shrink-0"></i>
+              <span>Orders</span>
+            </button>
+
+            <button onclick="navigateTo('messages')" data-nav="messages" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] text-slate-600">
+              <span class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-[17px] h-[17px] shrink-0"></i>
+                <span>Message</span>
+              </span>
+              <span id="sidebarUnreadBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-bold text-white bg-brand-600 rounded-full shadow-sm">9+</span>
+            </button>
+
+            <button onclick="navigateTo('products')" data-nav="products" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] text-slate-600">
+              <i data-lucide="layers" class="w-[17px] h-[17px] shrink-0"></i>
+              <span>Products</span>
+            </button>
+
+            <button onclick="navigateTo('marketplace')" data-nav="marketplace" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] text-slate-600">
+              <i data-lucide="store" class="w-[17px] h-[17px] shrink-0"></i>
+              <span>Marketplace</span>
+            </button>
+
+            <button onclick="navigateTo('analytics')" data-nav="analytics" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] text-slate-600">
+              <i data-lucide="chart-no-axes-combined" class="w-[17px] h-[17px] shrink-0"></i>
+              <span>Analytics</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Tools Accordion Group -->
+        <div class="pt-1 border-t border-slate-100">
+          <button onclick="toggleSidebarGroup('tools')" class="w-full flex items-center justify-between px-1.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-600 transition-colors">
+            <span>Tools</span>
+            <i id="chevron-tools" data-lucide="chevron-up" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+          </button>
+
+          <div id="group-tools" class="mt-1 space-y-0.5">
+            <!-- Rendered dynamically from state so Add New Tool works in real time -->
+            <div id="sidebarToolsList" class="space-y-0.5"></div>
+
+            <button onclick="openAddToolModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-slate-500 hover:text-brand-600 hover:bg-brand-50/60 transition-colors mt-1">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add New Tool</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Promo Card: Boost with AI (1:1 Screenshot Detail) -->
+      <div class="p-4 pt-2 shrink-0">
+        <div class="rounded-2xl bg-[#F6F7FB] border border-[#ECEEF4] p-4">
+          <div class="flex items-center gap-1.5 mb-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-600 fill-brand-600/20"></i>
+            <span class="font-display font-bold text-[13.5px] text-slate-900">Boost with AI</span>
+          </div>
+          <p class="text-[11.5px] leading-relaxed text-slate-500 mb-3.5">
+            AI-powered replies, tag insights, and tools that save hours.
+          </p>
+          <button onclick="openUpgradeModal()" class="w-full py-2 px-3 rounded-xl text-[12.5px] font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 shadow-sm shadow-brand-600/25 active:scale-[0.98] transition-all">
+            Upgrade to Pro
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN COLUMN ==================== -->
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+      <!-- Sticky Topbar Header (1:1 Clone) -->
+      <header class="sticky top-0 z-30 bg-white lg:rounded-2xl border-b lg:border border-[#ECEEF3] shadow-card px-4 lg:px-5 h-[62px] flex items-center justify-between gap-3 shrink-0">
+
+        <!-- Left: Hamburger (Mobile) + Global Search Bar -->
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Open menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="globalSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Search orders, products, or customers..."
+              oninput="handleGlobalSearch(this.value)"
+              onfocus="handleGlobalSearch(this.value)"
+              class="w-full bg-[#F6F7FB] hover:bg-[#F1F3F9] focus:bg-white border border-transparent focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 rounded-xl pl-10 pr-16 py-2 text-[13px] text-slate-800 placeholder:text-slate-400 outline-none transition-all"
+            />
+            <div class="hidden sm:flex items-center gap-0.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
+              <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded">⌘</kbd>
+              <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded">K</kbd>
+            </div>
+
+            <!-- Global Search Results Dropdown -->
+            <div id="globalSearchDropdown" class="hidden absolute left-0 right-0 top-[calc(100%+8px)] bg-white rounded-2xl border border-[#ECEEF3] shadow-float z-50 overflow-hidden max-h-[380px] overflow-y-auto">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Help, Notification Bell, User Avatar Profile -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Help / Shortcuts -->
+          <button onclick="openHelpModal()" data-tooltip="Help & Shortcuts" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">
+            <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
+          </button>
+
+          <!-- Notification Bell + Dropdown -->
+          <div class="relative">
+            <button id="notifToggleBtn" onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifications" class="relative w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">
+              <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+              <span id="notifDot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brand-600 ring-2 ring-white"></span>
+            </button>
+
+            <div id="notifDropdown" class="dropdown-panel hidden absolute right-0 top-[calc(100%+10px)] w-80 sm:w-96 bg-white rounded-2xl border border-[#ECEEF3] shadow-float z-50 overflow-hidden">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-sm text-slate-900">Notifications</span>
+                  <span id="notifUnreadCountBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-brand-50 text-brand-600">3 new</span>
+                </div>
+                <button onclick="markAllNotificationsRead()" class="text-xs font-medium text-brand-600 hover:text-brand-700 hover:underline">Mark all read</button>
+              </div>
+              <div id="notifListContainer" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+              <div class="px-4 py-2.5 bg-slate-50/70 border-t border-slate-100 text-center">
+                <button onclick="closeAllDropdowns(); navigateTo('messages')" class="text-xs font-semibold text-slate-600 hover:text-brand-600">View all activity in Messages →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Avatar + Dropdown -->
+          <div class="relative pl-1">
+            <button id="profileToggleBtn" onclick="toggleDropdown('profileDropdown')" class="relative flex items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-brand-200 transition-all focus:outline-none">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+                alt="Anik Rahman"
+                onerror="handleImgError(this, 'AR')"
+                class="w-9 h-9 rounded-full object-cover border border-slate-200"
+              />
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+            </button>
+
+            <div id="profileDropdown" class="dropdown-panel hidden absolute right-0 top-[calc(100%+10px)] w-60 bg-white rounded-2xl border border-[#ECEEF3] shadow-float z-50 overflow-hidden">
+              <div class="px-4 py-3 border-b border-slate-100">
+                <p class="font-display font-bold text-sm text-slate-900">Anik Rahman</p>
+                <p class="text-xs text-slate-500">anik@heroes-commerce.io</p>
+                <span class="inline-flex items-center gap-1 mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span> Principal Admin
+                </span>
+              </div>
+              <div class="p-1.5 space-y-0.5">
+                <button onclick="closeAllDropdowns(); openUpgradeModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-600"></i> Heroes AI Pro Plan
+                </button>
+                <button onclick="closeAllDropdowns(); exportCurrentCSV()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i> Export Full Report (CSV)
+                </button>
+                <button onclick="closeAllDropdowns(); confirmResetData()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-amber-600 hover:bg-amber-50 transition-colors">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Default
+                </button>
+              </div>
+              <div class="p-1.5 border-t border-slate-100">
+                <button onclick="closeAllDropdowns(); showToast('Signed out session locked safely.', 'info')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors">
+                  <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Workspace Container -->
+      <main id="mainContent" class="flex-1 overflow-y-auto px-4 lg:px-2 pt-4 pb-8 space-y-5">
+        <!-- Dynamic SPA View Rendered Here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== UNIVERSAL MODAL CONTAINER ==================== -->
+  <div id="modalRoot" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeModal()" class="absolute inset-0 bg-slate-900/45 backdrop-blur-[2px]"></div>
+    <div id="modalDialog" class="relative w-full max-w-lg bg-white rounded-2xl border border-[#ECEEF3] shadow-float overflow-hidden animate-modal max-h-[90vh] flex flex-col">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DETAIL DRAWER ==================== -->
+  <div id="drawerRoot" class="fixed inset-0 z-50 hidden justify-end">
+    <div onclick="closeDrawer()" class="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]"></div>
+    <div id="drawerPanel" class="relative w-full max-w-md bg-white h-full shadow-float border-l border-[#ECEEF3] flex flex-col animate-drawer">
+      <!-- Dynamic drawer content -->
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION STACK ==================== -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100vw-2.5rem)]"></div>
+
+  <!-- ==================== FULL PRODUCTION JAVASCRIPT ==================== -->
+  <!-- ==================== APPLICATION SCRIPTS (global scope, ordered) ==================== -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/views/dashboard.js"></script>
+  <script src="assets/js/views/orders.js"></script>
+  <script src="assets/js/views/messages.js"></script>
+  <script src="assets/js/views/products.js"></script>
+  <script src="assets/js/views/marketplace.js"></script>
+  <script src="assets/js/views/analytics.js"></script>
+  <script src="assets/js/views/tools.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
