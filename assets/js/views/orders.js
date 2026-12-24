@@ -160,13 +160,13 @@ function buildOrdersTableMarkup(scope, title) {
                 <td class="py-3.5 px-3 font-semibold text-slate-900 tabular-nums whitespace-nowrap">${formatCurrency(row.total)}</td>
                 <td class="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
                   <div class="inline-flex items-center gap-1">
-                    <button onclick="openOrderDrawer('${escapeHtml(row.id)}')" data-tooltip="View Detail" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition-colors">
+                    <button aria-label="View details for order ${escapeHtml(row.id)}" onclick="openOrderDrawer('${escapeHtml(row.id)}')" data-tooltip="View Detail" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition-colors">
                       <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button onclick="openOrderModal('${escapeHtml(row.id)}')" data-tooltip="Edit Order" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors">
+                    <button aria-label="Edit order ${escapeHtml(row.id)}" onclick="openOrderModal('${escapeHtml(row.id)}')" data-tooltip="Edit Order" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors">
                       <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button onclick="confirmDeleteOrder('${escapeHtml(row.id)}')" data-tooltip="Delete" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                    <button aria-label="Delete order ${escapeHtml(row.id)}" onclick="confirmDeleteOrder('${escapeHtml(row.id)}')" data-tooltip="Delete" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
@@ -331,7 +331,7 @@ function openOrderDrawer(orderId) {
         <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-600">Order Details</span>
         <h3 class="font-display font-bold text-lg text-slate-900">Order #${escapeHtml(o.id)}</h3>
       </div>
-      <button onclick="closeDrawer()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close order details" onclick="closeDrawer()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="flex-1 overflow-y-auto p-6 space-y-5">
       <div class="flex items-center justify-between p-4 rounded-2xl bg-[#F7F8FC] border border-slate-100">
@@ -400,7 +400,7 @@ function openOrderModal(editId = null) {
         <h3 class="font-display font-bold text-base text-slate-900">${existing ? 'Edit Order #' + escapeHtml(existing.id) : 'Create New Sale Order'}</h3>
         <p class="text-xs text-slate-400">Changes update Revenue Insights, Gauge & KPIs in real time.</p>
       </div>
-      <button onclick="closeModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close order form" onclick="closeModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
 
     <form id="orderForm" onsubmit="saveOrderForm(event, '${existing ? escapeHtml(existing.id) : ''}')" class="p-6 space-y-4 overflow-y-auto">
