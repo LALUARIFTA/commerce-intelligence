@@ -178,7 +178,7 @@ function renderDashboardView(container) {
         <div class="flex items-center justify-between">
           <h2 class="font-display font-semibold text-[16px] text-slate-900">Sales Overview</h2>
           <div class="relative">
-            <button onclick="toggleDropdown('salesOverviewMenu')" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <button aria-label="Sales overview actions" onclick="toggleDropdown('salesOverviewMenu')" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
               <i data-lucide="more-horizontal" class="w-4 h-4"></i>
             </button>
             <div id="salesOverviewMenu" class="dropdown-panel hidden absolute right-0 top-[calc(100%+4px)] w-44 bg-white rounded-xl border border-[#ECEEF3] shadow-float z-40 p-1">

@@ -178,13 +178,13 @@
         <!-- Right: Help, Notification Bell, User Avatar Profile -->
         <div class="flex items-center gap-1.5 sm:gap-2.5">
           <!-- Help / Shortcuts -->
-          <button onclick="openHelpModal()" data-tooltip="Help & Shortcuts" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">
+          <button aria-label="Help and shortcuts" onclick="openHelpModal()" data-tooltip="Help & Shortcuts" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">
             <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
           </button>
 
           <!-- Notification Bell + Dropdown -->
           <div class="relative">
-            <button id="notifToggleBtn" onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifications" class="relative w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">
+            <button aria-label="Notifications" id="notifToggleBtn" onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifications" class="relative w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">
               <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
               <span id="notifDot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brand-600 ring-2 ring-white"></span>
             </button>
