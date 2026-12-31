@@ -1,6 +1,6 @@
 # Heroes — Commerce Intelligence & Sales Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 A responsive, dependency-light **SaaS analytics dashboard template** for commerce teams — orders, revenue insights, customers, products, marketplace integrations and AI tools in one clean interface. The layout, charts and icons work without a CDN. No build step: clone, open, done.
 
