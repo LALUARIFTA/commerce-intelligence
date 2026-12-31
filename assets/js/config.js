@@ -1,5 +1,6 @@
 'use strict';
-tailwind.config = {
+module.exports = {
+  content: ['./index.html', './assets/js/**/*.js'],
   theme: {
     extend: {
       fontFamily: {

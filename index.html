@@ -12,22 +12,16 @@
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tailwind theme config (see assets/js/config.js) -->
-  <script src="assets/js/config.js"></script>
-
-  <!-- Chart.js 4.4.1 -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
   <!-- Stylesheets (layered) -->
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
   <link rel="stylesheet" href="assets/css/theme.css" />
   <link rel="stylesheet" href="assets/css/layout.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
+
+  <!-- The profile image can fail before the rest of the dashboard loads. -->
+  <script src="assets/js/utils.js"></script>
 </head>
 <body class="h-screen w-screen overflow-hidden bg-[#F5F6FA] text-slate-900 select-none sm:select-auto">
 
@@ -273,7 +267,8 @@
 
   <!-- ==================== FULL PRODUCTION JAVASCRIPT ==================== -->
   <!-- ==================== APPLICATION SCRIPTS (global scope, ordered) ==================== -->
-  <script src="assets/js/utils.js"></script>
+  <script src="assets/vendor/chart.umd.js"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/router.js"></script>
