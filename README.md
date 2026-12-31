@@ -1,6 +1,6 @@
 # Heroes — Commerce Intelligence & Sales Dashboard
 
-A responsive, dependency-light **SaaS analytics dashboard template** for commerce teams — orders, revenue insights, customers, products, marketplace integrations and AI tools in one clean interface. Built with vanilla JavaScript + Tailwind CSS (CDN), Chart.js and Lucide icons. No build step: clone, open, done.
+A responsive, dependency-light **SaaS analytics dashboard template** for commerce teams — orders, revenue insights, customers, products, marketplace integrations and AI tools in one clean interface. The layout, charts and icons work without a CDN. No build step: clone, open, done.
 
 ![Heroes dashboard preview](assets/img/preview.png)
 
@@ -25,7 +25,7 @@ A responsive, dependency-light **SaaS analytics dashboard template** for commerc
 | Layer     | Choice |
 |-----------|--------|
 | Markup    | Semantic HTML5, single-page app shell |
-| Styling   | Tailwind CSS (CDN) + layered custom CSS |
+| Styling   | Precompiled Tailwind CSS + layered custom CSS |
 | Charts    | Chart.js 4 |
 | Icons     | Lucide |
 | Logic     | Vanilla ES2020+, `localStorage` persistence |
@@ -37,7 +37,9 @@ A responsive, dependency-light **SaaS analytics dashboard template** for commerc
 commerce-intelligence/
 ├── index.html                 # App shell (sidebar, topbar, workspace)
 ├── assets/
+│   ├── vendor/                # Chart.js, Lucide and third-party licenses
 │   ├── css/
+│   │   ├── tailwind.css       # Generated utility styles
 │   │   ├── theme.css          # Design tokens, base reset, animations
 │   │   ├── layout.css         # Sidebar nav, KPI cards
 │   │   └── components.css     # Tooltips, checkboxes
@@ -75,7 +77,7 @@ cd commerce-intelligence
 npx serve .
 ```
 
-Then browse to the printed URL (default `http://localhost:3000`).
+Then browse to the printed URL (default `http://localhost:3000`). Google Fonts and sample photos use the network. If unavailable, the dashboard uses system fonts and initials.
 
 ## Customization
 
@@ -85,6 +87,12 @@ Then browse to the printed URL (default `http://localhost:3000`).
 
 > Data is stored client-side under the `localStorage` key `heroes_dashboard_state_v1`. Clear that key to force a factory reset.
 
+If you change Tailwind tokens or introduce new utility classes, regenerate the stylesheet from the repository root and include it with your changes:
+
+```bash
+npx tailwindcss@3.4.17 -c assets/js/config.js -o assets/css/tailwind.css --minify
+```
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The local browser bundles come from `chart.js@4.4.1` (`dist/chart.umd.js`) and `lucide@0.460.0` (`dist/umd/lucide.min.js`). See [third-party licenses](assets/vendor/LICENSES.txt).
